@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Handout Ladeinfrastrukturen</title>
+<meta name="claude:search" content="Handout zu einer Präsentation über Ladeinfrastrukturen für Elektrofahrzeugflotten. Enthält Inhaltsübersicht, Abkürzungen, Kostenvergleich einer Spedition, sechs Modellflotten, Annahmen und nummerierte Quellen mit Links. Dunkelblau, Grün und Gelb auf Weiß, für das Handy gebaut.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{color-scheme:light dark;
+ --bg:light-dark(#fff,#0c1a28);--ink:light-dark(#12263a,#e8eef3);--soft:light-dark(#4a6580,#a9bccd);
+ --card:light-dark(#eef3f6,#16293c);--rule:light-dark(#cfdae2,#2b4359);
+ --green:light-dark(#137a6c,#4fc9b6);--amber:#f2a900;--navy:#12263a}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Calibri,Carlito,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Cambria,Caladea,Georgia,serif;line-height:1.1;text-wrap:balance;margin:0}
+h1{font-size:clamp(32px,6vw,50px)}
+h2{font-size:clamp(26px,4vw,34px);margin-bottom:8px}
+h3{font-size:19px;line-height:1.3;margin:0 0 4px}
+p{margin:0 0 12px;max-width:68ch}
+a{color:var(--green)}
+a:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.in{max-width:1040px;margin:auto;padding-inline:max(5vw,16px)}
+header{background:var(--navy);color:#fff;padding-block:clamp(36px,6vw,68px)}
+header p{color:#cfe0ea;font-size:19px}
+.sub{color:#8fc9bf;margin-top:10px}
+.bars{margin-top:28px;display:grid;gap:16px;max-width:820px}
+.bars b{font-size:28px;line-height:1.2;display:block;color:#fff}
+.bars span{color:#cfe0ea}
+.bar{height:22px;border-radius:4px;margin-top:6px}
+nav{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--rule);z-index:1}
+nav .in{display:flex;gap:22px;overflow-x:auto}
+nav a{flex:none;padding:12px 0;color:var(--ink);text-decoration:none;font-weight:700}
+nav a:hover{color:var(--green)}
+section{padding-block:clamp(32px,5vw,56px);border-bottom:1px solid var(--rule)}
+.lead{color:var(--soft)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:14px;margin-top:18px}
+.two{grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr))}
+.card{background:var(--card);border-radius:8px;padding:16px 18px}
+.card p:last-child{margin:0}
+.chap{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:10px}
+.chap li{background:var(--card);border-radius:8px;padding:14px 18px;display:grid;grid-template-columns:32px 1fr;gap:6px}
+.chap .n{color:var(--green);font-weight:700;font-size:22px;line-height:1.2}
+.chap p{margin:0}
+small{font-size:15px;color:var(--soft)}
+dl{margin:0}
+.abk{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));column-gap:36px;margin-top:14px}
+.abk div{display:grid;grid-template-columns:72px 1fr;gap:10px;padding:9px 0;border-bottom:1px solid var(--rule)}
+dt{font-weight:700}
+dd{margin:0}
+.pos div{display:flex;justify-content:space-between;gap:12px;padding:4px 0;border-bottom:1px solid var(--rule)}
+.pos dt{font-weight:400}
+.pos dd{white-space:nowrap;font-variant-numeric:tabular-nums}
+.sum{font-size:26px;font-weight:700;line-height:1.2;margin:2px 0 8px}
+.best{outline:3px solid var(--green);outline-offset:-3px}
+.key{background:var(--navy);color:#fff;border-radius:8px;padding:16px 20px;margin-top:18px}
+.key p{margin:0;max-width:none}
+.steps{padding-left:22px;margin:10px 0 0;max-width:72ch}
+.steps li{margin-bottom:6px}
+.load{height:12px;border-radius:3px;background:var(--amber);margin:8px 0 4px;overflow:hidden}
+.load i{display:block;height:100%;background:#1b998b}
+.scroll{overflow-x:auto;margin-top:12px}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:8px 10px 8px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+.src{padding:0;list-style:none;margin:16px 0 0}
+.src li{display:grid;grid-template-columns:44px 1fr;padding:10px 0;border-bottom:1px solid var(--rule)}
+.src b{color:var(--green)}
+.src span{overflow-wrap:anywhere}
+footer{padding-block:24px 40px;color:var(--soft)}
+@media(max-width:600px){table{font-size:15px}}
+@media print{nav{display:none}section{break-inside:auto}.card,.chap li{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header><div class="in">
+ <h1>Ladeinfrastrukturen für Elektrofahrzeugflotten</h1>
+ <p class="sub">Dimensionierung und Konzeptionierung · Handout zur Präsentation · Hochschule Pforzheim</p>
+ <p class="sub">Robin Bohn · Betreuer: Prof. Dr. Karlheinz Blankenbach · 18.01.2027</p>
+ <p style="margin-top:22px">Wie lädt man eine E-Flotte zuverlässig und möglichst günstig? Oft ist nicht die benötigte Energiemenge der entscheidende Kostenfaktor, sondern die kurzzeitig auftretenden Leistungsspitzen. Beispiel: 20 E-Lkw an einem Umschlagplatz:</p>
+ <div class="bars">
+  <div><b>≈ 236 kW</b><span>würden reichen, über den ganzen Tag verteilt</span><div class="bar" style="width:5.9%;background:#4fc9b6"></div></div>
+  <div><b>≈ 4.000 kW</b><span>sind nötig, wenn alle in denselben 1,5 Stunden laden</span><div class="bar" style="width:100%;background:#f2a900"></div></div>
+ </div>
+</div></header>
+
+<nav aria-label="Abschnitte"><div class="in">
+ <a href="#inhalt">Inhalt</a><a href="#abkuerzungen">Abkürzungen</a><a href="#spedition">Spedition</a><a href="#flotten">Modellflotten</a><a href="#annahmen">Annahmen</a><a href="#quellen">Quellen</a>
+</div></nav>
+
+<main>
+<section id="inhalt"><div class="in">
+ <h2>Inhaltsübersicht</h2>
+ <ol class="chap" id="chap"></ol>
+ <div class="key"><p><strong>Ergebnis in zwei Sätzen:</strong> Ein Batteriespeicher lohnt sich bei kurzen, hohen Lastspitzen. Nötig ist er, wenn der Netzanschluss begrenzt ist und sich nicht passend ausbauen lässt.</p></div>
+</div></section>
+
+<section id="abkuerzungen"><div class="in">
+ <h2>Abkürzungen und Begriffe</h2>
+ <dl class="abk" id="abk"></dl>
+</div></section>
+
+<section id="spedition"><div class="in">
+ <h2>Fallbeispiel Spedition: vier Varianten</h2>
+ <p class="lead">Kosten über 10 Jahre in Mio. €, überschlägig und ohne Zinsen. Das Laden in den Depots der Partner ist nicht enthalten.</p>
+ <div class="grid two" id="vars"></div>
+ <div class="key"><p>D wäre rechnerisch am günstigsten, aber Akkus über 800 kWh gibt es für Lkw nicht am Markt. Von den heute umsetzbaren Varianten liegt der Speicher (B) unter diesen Preisannahmen knapp vor dem Netzausbau (A).</p></div>
+ <h3 style="margin-top:28px">So entsteht der Ladebedarf am Hub</h3>
+ <ol class="steps">
+  <li>Hinfahrt 300 km × 1,3 kWh/km = 390 kWh. Von 621 kWh bleiben 231 kWh (37 %).</li>
+  <li>Rückfahrt 390 kWh + 20 % Reserve (124 kWh) = 514 kWh nötig.</li>
+  <li>Nachladen: 514 − 231 = 283 kWh je Lkw, also bis 83 %.</li>
+  <li>Dafür bleiben 1,5 Stunden. Das ergibt rund 200 kW je Lkw und 4.000 kW für alle 20.</li>
+  <li>Pro Nacht sind das 20 × 283 kWh ≈ 5.660 kWh, über 24 Stunden im Mittel 236 kW.</li>
+ </ol>
+</div></section>
+
+<section id="flotten"><div class="in">
+ <h2>Die sechs Modellflotten</h2>
+ <p class="lead">Der Balken zeigt die Spitzenlast, der grüne Teil den Durchschnitt. Je kleiner der grüne Teil, desto kürzer und höher ist die Spitze.</p>
+ <div class="grid" id="fleet"></div>
+</div></section>
+
+<section id="annahmen"><div class="in">
+ <h2>Annahmen und Richtwerte</h2>
+ <div class="grid two">
+  <div class="card"><h3>Spedition</h3><p>20 E-Lkw, Betrieb Mo–Fr, 250 Tage im Jahr. Akku 621 kWh (z. B. eActros 600), Verbrauch 1,3 kWh/km, 280.000 € je Fahrzeug. Anschluss am Hub heute: 250 kW Niederspannung.</p></div>
+  <div class="card"><h3>Größerer Akku (D)</h3><p>975 statt 621 kWh, Mehrkosten mindestens 400 €/kWh. Bei 11–12 kg je kWh sinkt die Nutzlast um rund 4 t.</p></div>
+  <div class="card"><h3>Komponenten</h3><p>Ladepunkt DC 150 kW: 60.000 € <a href="#q7">[7]</a>. DC 350 kW: 150.000 € <a href="#q7">[7]</a>. Batteriespeicher: 400 €/kWh <a href="#q8">[8]</a>. Trafostation: ab 50.000 € <a href="#q9">[9]</a>. Leitung: 200 €/m <a href="#q10">[10]</a>. Wechselrichter: ≈ 100 €/kW.</p></div>
+  <div class="card"><h3>Baukostenzuschuss</h3><p>Niederspannung 35,69 €/kW, Mittelspannung 205,77 €/kW <a href="#q11">[11]</a>. Einmalig beim Anschluss.</p></div>
+ </div>
+ <h3 style="margin-top:28px">Netzentgelt</h3>
+ <p>Netzentgelt pro Jahr = Leistung × Leistungspreis + Energie × Arbeitspreis. Welcher Preis gilt, hängt von der Jahresbenutzungsdauer ab: T<sub>m</sub> = Jahresenergie ÷ Leistung. Gerechnet wurde mit dem Preisblatt 2025 der Netze BW <a href="#q11">[11]</a>, die Preise ändern sich jährlich.</p>
+ <div class="scroll"><table>
+  <thead><tr><th>Netzebene</th><th>T<sub>m</sub> unter 2.500 h</th><th>T<sub>m</sub> ab 2.500 h</th></tr></thead>
+  <tbody>
+   <tr><td>Nieder&shy;spannung</td><td>23,53 €/kW<br>+ 9,44 ct/kWh</td><td>216,54 €/kW<br>+ 1,72 ct/kWh</td></tr>
+   <tr><td>Mittel&shy;spannung</td><td>23,20 €/kW<br>+ 9,26 ct/kWh</td><td>216,18 €/kW<br>+ 1,54 ct/kWh</td></tr>
+  </tbody></table></div>
+</div></section>
+
+<section id="quellen"><div class="in">
+ <h2>Quellen</h2>
+ <p class="lead">Die Nummern entsprechen denen auf den Folien. Stand der Links: 28.12.2026.</p>
+ <ol class="src" id="src"></ol>
+</div></section>
+</main>
+<footer><div class="in">Alle Kosten sind Überschlagswerte und ersetzen keine Fachplanung.</div></footer>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const chap=[
+ ['Motivation und Bedarf','Folien 3–4','Der Netzanschluss wird für viele E-Flotten zum Engpass. Ziel ist genug Strom zur richtigen Zeit, zu möglichst geringen Kosten.'],
+ ['Bisherige Praxis und neuer Ansatz','Folie 5','Heute entwirft ein Fachplaner eine Lösung, oft mit Faustregeln. Der neue Ansatz berechnet und vergleicht Varianten mit einem Rechenmodell für alle Flotten.'],
+ ['Komponenten und Kosten','Folien 6–8','Woraus eine Ladeinfrastruktur besteht, was die Teile kosten und wie sich die Netzentgelte zusammensetzen.'],
+ ['Fallbeispiel Spedition','Folien 9–13','20 E-Lkw im Nachtsprung laden gleichzeitig am Hub. Verglichen werden Netzausbau, Speicher, mehr Fahrzeuge und größere Akkus.'],
+ ['Ergebnisse und Fazit','Folien 14–15','Sechs Modellflotten im Vergleich, Erkenntnisse und Ausblick auf die Weiterentwicklung des Modells.']];
+$('chap').innerHTML=chap.map((c,i)=>`<li><span class="n">${i+1}</span><div><h3>${c[0]}</h3><p>${c[2]}</p><small>${c[1]}</small></div></li>`).join('');
+
+const abk=[
+ ['AC / DC','Wechselstrom (langsames Laden) / Gleichstrom (schnelles Laden)'],
+ ['BKZ','Baukostenzuschuss: einmalige Zahlung an den Netzbetreiber für die Anschlussleistung'],
+ ['C-Rate','Leistung eines Speichers im Verhältnis zu seiner Kapazität'],
+ ['HPC','High Power Charging: Schnellladen mit sehr hoher Leistung'],
+ ['Hub','Umschlagplatz, an dem die Lkw nachts ihre Sendungen tauschen'],
+ ['kW','Leistung: wie viel Strom gleichzeitig fließt'],
+ ['kWh','Energie: wie viel Strom insgesamt geladen wird'],
+ ['LIS','Ladeinfrastruktur'],
+ ['MS','Mittelspannung: für Anschlüsse über etwa 250 kW'],
+ ['NS','Niederspannung: normaler Anschluss bis etwa 250 kW'],
+ ['SLIS','Schnellladeinfrastruktur'],
+ ['Tm','Jahresbenutzungsdauer: Jahresenergie geteilt durch Leistung'],
+ ['WR','Wechselrichter: verbindet Batteriespeicher und Stromnetz'],
+ ['zGG','Zulässiges Gesamtgewicht eines Fahrzeugs']];
+$('abk').innerHTML=abk.map(a=>`<div><dt>${a[0]}</dt><dd>${a[1]}</dd></div>`).join('');
+
+const vars=[
+ ['A: Netzerhöhung','10,76','Anschluss auf 4.000 kW Mittelspannung, zuzüglich 200 € je Meter neuer Leitung',[['Fahrzeuge','5,60'],['Ladepunkte','1,70'],['Umspannstation','0,40'],['Baukostenzuschuss','0,82'],['Netzentgelt','2,24']]],
+ ['B: Speicher am Hub','10,56','Anschluss bleibt bei 250 kW, der Speicher (5.300 kWh) deckt die Spitze',[['Fahrzeuge','5,60'],['Ladepunkte','1,70'],['Speicher','2,12'],['Wechselrichter','0,38'],['Netzentgelt','0,76']],1],
+ ['C: mehr Fahrzeuge','11,98','40 statt 20 Lkw: Die Hälfte fährt, die andere Hälfte lädt langsam',[['Fahrzeuge','11,20'],['Ladepunkte','0,02'],['Netzentgelt','0,76']]],
+ ['D: größerer Akku','≥ 8,43','Kein Laden am Hub, zuzüglich höherer Leistung in den Depots. Nicht am Markt',[['Fahrzeuge','5,60'],['Größere Akkus','≥ 2,83']]]];
+$('vars').innerHTML=vars.map(v=>`<div class="card${v[4]?' best':''}"><h3>${v[0]}</h3><p class="sum">${v[1]} Mio. €</p><p>${v[2]}</p><dl class="pos">${v[3].map(p=>`<div><dt>${p[0]}</dt><dd>${p[1]}</dd></div>`).join('')}</dl></div>`).join('');
+
+const fleet=[
+ ['Bus','Konstanter Bedarf',469,391,'Netzleistung nutzen','1,82 Mio. €','Die Netzleistung lässt sich kaum senken.'],
+ ['Taxi','Saisonaler Bedarf',66,25,'Netzleistung nutzen','187.000 €','Netz auf die Spitze Fr–So auslegen.'],
+ ['Paketlieferdienst','Gleichzeitiges Laden',200,42,'Netzleistung nutzen','349.000 €','Knapp: Ein Speicher lohnt sich unter etwa 247 €/kWh oder ab 17 Jahren Lebensdauer.'],
+ ['Spedition','Hohe Leistungsspitze',4000,236,'Batteriespeicher (5,3 MWh)','10,56 Mio. €','Inkl. Fahrzeuge. Viele Annahmen beeinflussen das Ergebnis.'],
+ ['Wachsende Flotte','Anschluss 150 kW, Bedarf +1,8 MWh pro Tag',300,150,'Batteriespeicher (1,8 MWh)','10,25 Mio. €','Inkl. Fahrzeuge. Annahme: Netzausbau nicht passend umsetzbar.'],
+ ['Polizeiflotte','Zusätzliches Schnellladen',344,18,'Batteriespeicher (60 kWh)','296.000 €','Ein kleiner Speicher fängt den Leistungsbedarf der Schnellladung vollständig ab.']];
+$('fleet').innerHTML=fleet.map(f=>`<div class="card"><h3>${f[0]}</h3><small>${f[1]}</small><div class="load"><i style="width:${(f[3]/f[2]*100).toFixed(1)}%"></i></div><small>Spitze ${f[2].toLocaleString('de-DE')} kW, Durchschnitt ${f[3]} kW</small><p style="margin:10px 0 2px"><strong>${f[4]}</strong><br>${f[5]} in 10 Jahren</p><p>${f[6]}</p></div>`).join('');
+
+const L=(u,t)=>`<a href="${u}" target="_blank" rel="noopener">${t}</a>`;
+const src=[
+ ['Folie 3','VerkehrsRundschau (19.10.2026): '+L('https://www.verkehrsrundschau.de/nachrichten/transport-logistik/e-lkw-netzplanung-wird-zum-wettbewerbsfaktor-3919002','E-Lkw: Netzplanung wird zum Wettbewerbsfaktor')],
+ ['Folie 3','trans.info (22.09.2026): '+L('https://trans.info/de/elektro-lkw-netzanschluss-depot-scania-iaa-2026-504033','100 E-Lkw im Depot: Wenn der Netzanschluss den Flottenumbau begrenzt')],
+ ['Folie 3','electrive.net (10.12.2026): '+L('https://www.electrive.net/2026/12/10/wird-der-netzausbau-zum-flaschenhals-fuer-elektro-lkw/','Muss der Elektro-Lkw auf den Netzausbau warten?')],
+ ['Folie 3','TechZeitGeist (15.03.2026): '+L('https://www.techzeitgeist.de/elektrobusse-warum-der-netzanschluss-oft-der-engpass-ist/','Elektrobusse: Warum der Netzanschluss oft der Engpass ist')],
+ ['Folie 5','EY (2022): '+L('https://www.ey.com/en_us/insights/emobility/proactive-charging-strategy-drives-ev-transition-success','Proactive charging strategy drives EV transition success')+'. Umfrage unter 29 Flotten'],
+ ['Folie 5','RMI (2021): '+L('https://rmi.org/resources/fleet-owners-for-big-savings-plan-now-for-electrification/','Fleet Owners: For Big Savings, Plan Now for Electrification')],
+ ['Folie 6','Agora Verkehrswende (2022): '+L('https://agora-verkehrswende.de/fileadmin/Projekte/2022/Ladeinfrastruktur/Tab_1/74_Ladeinfrastruktur_Tab-1.pdf','Ladeinfrastruktur, Kosten je Leistungsklasse (PDF)')],
+ ['Folie 6','logicenergy.de (2026): '+L('https://www.logicenergy.de/neuigkeiten/batteriespeicher-1-mwh-kosten','Batteriespeicher mit 1 MWh')+' und '+L('https://www.logicenergy.de/neuigkeiten/stromspeicher-100-kwh-preis-2026','Preis eines 100-kWh-Stromspeichers')],
+ ['Folie 6','Marktübersichten Trafostationen 2025/26, z. B. contracting.green: '+L('https://contracting.green/trafostation','Trafostation kaufen: Kosten und Lieferzeit')],
+ ['Folie 6','Maschinenfabrik Reinhausen und Bergische Universität Wuppertal: '+L('https://www.reinhausen.com/fileadmin/images/landingpages/ecotap_vpd/230308_buw_mr_ew_meta-studie-ront_de.pdf','Metastudie: Einsatz regelbarer Ortsnetztransformatoren in MS- und NS-Netzen (PDF)')],
+ ['Folien 6–8','Netze BW: '+L('https://assets.ctfassets.net/xytfb1vrn7of/7vhTdFhuKlhLpC8BNOgN3e/369f35dc195a3b8890873942bd7df432/netzentgelte-strom-2025.pdf','Netzentgelte Strom 2025 (PDF)')+' und Preisübersicht Baukostenzuschuss'],
+ ['Folie 13','Videos zur Elektromobilität (YouTube): '+L('https://youtu.be/Jfi5kBUjtXw','Akkutausch für 40-Tonner: eHaul-Projekt gestartet')],
+ ['Folie 13','ecomento.de (15.01.2026): '+L('https://ecomento.de/2026/01/15/batteriewechsel-fuer-elektro-lkw-ist-tragfaehiges-konzept-ehaul/','Batteriewechsel für E-Lkw laut Projekt tragfähiges Konzept')]];
+$('src').innerHTML=src.map((s,i)=>`<li id="q${i+1}"><b>[${i+1}]</b><span>${s[1]}<br><small>${s[0]}</small></span></li>`).join('');
+}
+</script>
+</body>
+</html>
